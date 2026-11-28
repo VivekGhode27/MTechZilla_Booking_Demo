@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2563eb">
+  <meta name="description" content="Meet MTechZilla at Connected Products Expo, 14–15 April 2027, Amsterdam. An interactive booking prototype.">
+  <title>Meet MTechZilla · Amsterdam 2027</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="prototype-banner">Interactive prototype <span>·</span> Illustrative availability. No real reservations.</div>
+  <div class="site-shell">
+    <header class="desktop-header"><a class="brand" href="#time" aria-label="MTechZilla booking home"><span class="brand-mark">M</span><span>MTechZilla</span></a><span>14–15 April 2027 <b>/</b> Amsterdam <b>/</b> Booth B42</span></header>
+    <main class="layout">
+      <aside class="brand-panel" aria-label="About the meeting">
+        <div class="brand"><span class="brand-mark">M</span><span>MTechZilla</span></div>
+        <p class="eyebrow">Connected Products Expo 2027</p>
+        <h1>Your hardware<br>is ready.</h1>
+        <h2>We build the software that makes it smart.</h2>
+        
+        <div class="capability"><strong>DEVICES <span>→</span> CLOUD <span>→</span> EXPERIENCES</strong><span>EV charging · Energy · Industry · Fleet</span></div>
+        <div class="event-aside"><h3>14–15 April 2027</h3><p>Amsterdam / Booth B42</p></div>
+      </aside>
+      <article class="booking-card" aria-label="Book your meeting">
+        <header class="mobile-header"><a class="brand" href="#time"><span class="brand-mark">M</span><span>MTechZilla</span></a><div class="event-mobile"><p class="eyebrow">14–15 April 2027 · Amsterdam</p><strong>Connected Products Expo</strong></div></header>
+        <nav class="progress" aria-label="Booking progress"><ol><li data-step="1">01 <span>Time</span></li><li data-step="2">02 <span>Details</span></li><li data-step="3">03 <span>Confirmed</span></li></ol><div class="progress-bars" aria-hidden="true"><i></i><i></i><i></i></div></nav>
+        <div id="view"></div>
+        <footer class="mobile-footer">MTechZilla · Software for connected products</footer>
+      </article>
+    </main>
+    <footer class="site-footer"><span>MTechZilla / Cloud platforms, apps and AI for connected products</span><button class="text-button" id="demo-toggle" aria-expanded="false" aria-controls="demo-panel">Prototype controls</button></footer>
+    <section id="demo-panel" class="demo-panel" hidden aria-label="Prototype controls"><div><strong>Explore the prototype</strong><p>Preview recovery states without losing the details you entered.</p></div><div class="demo-actions"><button data-demo="normal">Normal flow</button><button data-demo="loading">Loading times</button><button data-demo="availability">Availability error</button><button data-demo="validation">Email validation</button><button data-demo="conflict">Slot conflict</button><button data-demo="submission">Booking error</button><button data-demo="reset">Reset demo</button></div><p class="fine-print">Contact details stay in this browser tab. No data is sent to a booking service.</p></section>
+  </div>
+  <dialog id="privacy"><div class="dialog-inner"><h2>About your details</h2><p>This is an interactive prototype. Your contact details are stored only in this browser tab’s session storage so you can try the complete flow.</p><p>No email is sent and no real meeting is reserved. Use “Reset demo” to clear your details.</p><button class="primary" id="privacy-close">Got it</button></div></dialog>
+  <div id="announcer" class="sr-only" role="status" aria-live="polite"></div>
+  <noscript><p class="noscript">Please enable JavaScript to use this interactive booking prototype.</p></noscript>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

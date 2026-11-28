@@ -1,0 +1,5 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {validate,calendarEvent,endTime,unavailable,escapeHtml} from './dist/core.mjs';
+test('requires name, company and complete email',()=>{assert.deepEqual(Object.keys(validate({firstName:' ',email:'vivek@',company:''})),['firstName','email','company']);assert.deepEqual(validate({firstName:'Vivek',email:'vivek@example.com',company:'Robotics'}),{})});
+test('calendar uses Amsterdam summer offset and exactly 20 minutes',()=>{const ics=calendarEvent({id:'test',day:'2027-04-15',time:'13:40',interests:['Cloud platforms','AI & data']},new Date('2026-11-28T00:00:00Z'));assert.match(ics,/DTSTART:20270415T114000Z/);assert.match(ics,/DTEND:20270415T120000Z/);assert.match(ics,/STATUS:TENTATIVE/);assert.match(ics,/no real reservation/)});
+test('slot boundaries and availability vary by day',()=>{assert.equal(endTime('13:40'),'14:00');assert.equal(unavailable('2027-04-14','11:20'),true);assert.equal(unavailable('2027-04-15','11:20'),false)});
+test('entered names cannot insert HTML into success screen',()=>{assert.equal(escapeHtml('<img src=x onerror="x">'), '&lt;img src=x onerror=&quot;x&quot;&gt;')});
